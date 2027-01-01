@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nest Hub • Diagnostika</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<script defer src="receiver.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div><h1>Nest Hub <span>Diagnostika</span></h1><p id="environment">Zjišťuji prostředí…</p></div><button id="refresh" class="secondary">Obnovit diagnostiku</button></header>
+<main>
+<section class="panel"><div class="section-title"><h2><i class="dot"></i> Mikrofon</h2><span id="mic-status" class="tag">Neověřeno</span></div>
+<div class="facts"><div>Bezpečný kontext <b id="secure">–</b></div><div>getUserMedia <b id="gum">–</b></div><div>Oprávnění <b id="permission">–</b></div><div>Audio vstupy <b id="inputs">–</b></div><div>Rámec / politika <b id="frame">–</b></div></div>
+<div class="meter" role="meter" aria-label="Úroveň mikrofonu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="level"></div></div><p id="mic-detail" class="note">Zvuk se neukládá ani neodesílá. Test trvá nejvýše 15 sekund.</p>
+<div class="actions"><button id="mic">Test mikrofonu</button><button id="stop" class="secondary" disabled>Zastavit</button></div>
+</section>
+<section class="panel"><div class="section-title"><h2><i class="dot blue"></i> Dotyk</h2><span id="touch-status" class="tag">Neověřeno</span></div>
+<button id="touch" class="touch-area">Dotkni se přímo displeje<span id="touch-count">0 událostí</span></button><p class="note" id="touch-detail">Rozlišuje dotyk, myš a pero. Dotyk potvrď na samotném Hubu, ne na PC.</p>
+</section>
+<section class="panel"><div class="section-title"><h2><i class="dot purple"></i> Český hlas</h2><span id="voice-status" class="tag">Neověřeno</span></div>
+<p class="sample">„Ahoj, test českého hlasu je připraven.“</p><p id="voices" class="note">Zjišťuji české hlasy…</p>
+<div class="actions"><button id="speak">České TTS</button><button id="tone" class="secondary">Test tónu</button><button id="sample" class="secondary">Český WAV</button></div>
+<p class="note" id="voice-detail">Tón ověří reproduktor; WAV vyžaduje připravený soubor. TTS potřebuje český hlas.</p>
+<div class="actions"><button id="heard" class="secondary">Slyšel jsem česky</button><button id="notheard" class="secondary">Neslyšel / jiný jazyk</button></div>
+</section>
+<section class="panel"><div class="section-title"><h2>Protokol</h2><span class="tag" id="report-status">Místní</span></div><pre id="log" aria-live="polite"></pre><div class="actions"><button id="copy" class="secondary">Kopírovat výsledky</button><button id="download" class="secondary">Uložit JSON</button></div><p class="note" id="report-detail">Pokud kopírování na Hubu nefunguje, vyfoť obrazovku.</p></section>
+</main><footer>Bez zásahu do systému • bez přenosu nahrávky • žádný automatický přístup k mikrofonu</footer>
+</body></html>
